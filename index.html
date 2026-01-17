@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Strib AI</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div id="toast-container"></div>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="header-left">
+              
+                <div class="brand-name">Strib <span class="crimson-text">AI</span></div>
+            </div>
+            
+            <nav class="mode-switch">
+                <button id="tab-thoughts" class="nav-item active" onclick="switchView('thoughts')">Thoughts</button>
+                <button id="tab-visions" class="nav-item" onclick="switchView('visions')">Visions</button>
+            </nav>
+
+            <div class="header-right">
+                <button class="action-btn-ghost" onclick="exportData()" title="Save Session">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                </button>
+                <button class="action-btn-ghost" onclick="document.getElementById('file-input').click()" title="Load Session">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                </button>
+                <input type="file" id="file-input" accept=".json" style="display: none;" onchange="importSession(event)">
+            </div>
+        </header>
+
+        <main class="workspace">
+            <section id="thoughts-panel" class="panel active">
+                <div id="thought-stream" class="chat-flow"></div>
+            </section>
+            <section id="visions-panel" class="panel">
+                <div id="gallery-grid" class="image-grid"></div>
+            </section>
+        </main>
+
+        <footer class="dock-container">
+            <div class="dock-inner">
+                <div id="vision-extras" class="style-engine-box" style="display:none">
+                    <select id="vision-style" class="neural-select">
+                        <option value="Standard">Standard (No Filter)</option>
+                    </select>
+                </div>
+                <div class="input-pro-box">
+                    <textarea id="user-input" placeholder="Initiate neural link..." rows="1" oninput="autoExpand(this)"></textarea>
+                    <button id="exec-btn" onclick="handleExecution()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                    </button>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
